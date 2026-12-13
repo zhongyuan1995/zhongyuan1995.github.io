@@ -16,7 +16,9 @@ layout: default
     {% endif %}
     <h1 class="home-name">{{ profile_name }}</h1>
     <p class="mb-1">{{ page.profile.role }}</p>
-    <p class="mb-2"><a href="{{ page.profile.affiliation_url }}">{{ page.profile.affiliation }}</a></p>
+    <p class="mb-2">
+      <a href="{{ page.profile.affiliation_url }}">{{ page.profile.affiliation }}</a>
+    </p>
     <address class="home-address">{{ page.profile.more_info }}</address>
     {% if page.social %}
       <div class="home-contact">{% include social.liquid %}</div>
@@ -36,7 +38,9 @@ layout: default
     <div class="col-12 col-md-8">
       <ul class="home-highlights">
         {% for highlight in page.highlights %}
-          <li><strong>{{ highlight.date }}</strong> · {{ highlight.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+          <li>
+            <strong>{{ highlight.date }}</strong> · {{ highlight.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}
+          </li>
         {% endfor %}
       </ul>
     </div>
