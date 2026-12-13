@@ -38,7 +38,101 @@ body.sticky-bottom-footer {
   }
 }
 
-// TODO: redefine content layout.
+// Academic homepage
+.academic-home {
+  .container {
+    max-width: 1180px;
+  }
+
+  .home-profile {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .home-avatar {
+    width: clamp(150px, 19vw, 216px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .home-name {
+    font-size: clamp(1.9rem, 3vw, 2.45rem);
+    margin-bottom: 0.6rem;
+  }
+
+  .home-heading {
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+    margin-bottom: 1rem;
+  }
+
+  .home-address {
+    font-size: 0.875rem;
+  }
+
+  .home-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 1.45rem;
+
+    a {
+      display: inline-grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+
+  .home-intro section > p {
+    font-size: 1.1rem;
+    line-height: 1.65;
+  }
+
+  .home-teaser {
+    margin: 1.5rem 0;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  .home-details {
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+  }
+
+  .home-section {
+    border-top: 1px solid var(--global-divider-color);
+    margin-top: 1.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+    scroll-margin-top: 56px;
+  }
+
+  .home-highlights {
+    padding-left: 1.25rem;
+    margin-bottom: 0;
+
+    li + li {
+      margin-top: 0.75rem;
+    }
+  }
+
+  .home-publications .publications {
+    margin-top: 0;
+  }
+}
 
 /******************************************************************************
  * Publications
