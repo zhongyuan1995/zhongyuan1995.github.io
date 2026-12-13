@@ -30,23 +30,6 @@ layout: default
   </section>
 </div>
 
-{% if page.highlights %}
-  <section class="row home-section" id="recent-activity" aria-labelledby="recent-activity-heading">
-    <div class="col-12 col-md-4">
-      <h2 class="home-heading" id="recent-activity-heading">Recent Activity</h2>
-    </div>
-    <div class="col-12 col-md-8">
-      <ul class="home-highlights">
-        {% for highlight in page.highlights %}
-          <li>
-            <strong>{{ highlight.date }}</strong> · {{ highlight.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
-  </section>
-{% endif %}
-
 {% if page.selected_papers %}
   <section class="row home-section home-publications" id="selected-publications" aria-labelledby="selected-publications-heading">
     <div class="col-12 col-md-4">

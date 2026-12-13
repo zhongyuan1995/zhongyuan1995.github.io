@@ -62,10 +62,6 @@
             </a>
           </li>
 
-          {% if show_home_sections and home_page.highlights %}
-            <li class="nav-item"><a class="nav-link" href="{{ home_section_url }}#recent-activity">Recent Activity</a></li>
-          {% endif %}
-
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}

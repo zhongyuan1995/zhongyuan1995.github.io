@@ -12,14 +12,6 @@ profile:
     Room 2067, APB<br>
     Nöthnitzer Str. 46, Dresden, Germany
 
-highlights:
-  - date: September–December 2026
-    text: >-
-      Primary designer and software developer for [Bühne ohne Grenzen](https://shop.skd.museum/puppentheatersammlung-buehne-ohne-grenzen.html), a mixed reality exhibition at the Staatliche Kunstsammlungen Dresden.
-  - date: 2025–2026
-    text: >-
-      Program Review Committee member for the Conference on Culture and Computer Science (KUI 2025 and [KUI 2026](https://kui2026.pg.edu.pl/committee/)).
-
 selected_papers: true
 social: true
 ---
