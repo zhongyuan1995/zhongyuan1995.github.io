@@ -18,7 +18,7 @@ highlights:
       Primary designer and software developer for [Bühne ohne Grenzen](https://shop.skd.museum/puppentheatersammlung-buehne-ohne-grenzen.html), a mixed reality exhibition at the Staatliche Kunstsammlungen Dresden.
   - date: 2025–2026
     text: >-
-      Program Review Committee member for the Conference on Culture and Computer Science ([KUI 2025](https://kui2025.htw-berlin.de/committee-kui-2025) and [KUI 2026](https://kui2026.pg.edu.pl/committee/)).
+      Program Review Committee member for the Conference on Culture and Computer Science (KUI 2025 and [KUI 2026](https://kui2026.pg.edu.pl/committee/)).
 
 selected_papers: true
 social: true
