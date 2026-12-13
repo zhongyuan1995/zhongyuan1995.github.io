@@ -1,6 +1,13 @@
 $(document).ready(function () {
   $(".academic-home #navbarNav a[href^='#']").on("click", function () {
-    $("#navbarNav.show").collapse("hide");
+    const $nav = $("#navbarNav");
+    if ($nav.hasClass("show")) {
+      $nav.collapse("hide");
+    } else if ($nav.hasClass("collapsing") && $(".navbar-toggler[aria-controls='navbarNav']").attr("aria-expanded") === "true") {
+      $nav.one("shown.bs.collapse", function () {
+        $nav.collapse("hide");
+      });
+    }
   });
 
   // add toggle functionality to abstract, award and bibtex buttons
