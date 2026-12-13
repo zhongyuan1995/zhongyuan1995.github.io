@@ -16,19 +16,12 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "nav-3dphotographing",
-          title: "3DPhotographing",
+        },{id: "nav-photographing",
+          title: "Photographing",
           description: "",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/3DPhotographing/";
-          },
-        },{id: "nav-photos",
-          title: "photos",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/Photos/";
+            window.location.href = "/photographing/";
           },
         },{id: "post-a-post-with-image-galleries",
       
