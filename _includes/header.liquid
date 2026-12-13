@@ -1,6 +1,11 @@
 <header>
   {% assign is_home = false %}
   {% if page.permalink == '/' %}{% assign is_home = true %}{% endif %}
+  {% assign show_home_sections = false %}
+  {% if is_home or page.body_class == 'photographing-page' %}{% assign show_home_sections = true %}{% endif %}
+  {% assign home_page = site.pages | where: 'permalink', '/' | first %}
+  {% assign home_section_url = '' %}
+  {% unless is_home %}{% assign home_section_url = '/' | relative_url %}{% endunless %}
   <!-- Nav Bar -->
   <nav
     id="navbar"
@@ -46,31 +51,27 @@
       </button>
 
       <div class="collapse navbar-collapse text-right" id="navbarNav">
-        <ul class="navbar-nav flex-nowrap {% if is_home %}w-100{% else %}ml-auto{% endif %}">
-          {% for page in site.pages %}
-            {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
-          {% endfor %}
-
+        <ul class="navbar-nav flex-nowrap {% if show_home_sections %}w-100{% else %}ml-auto{% endif %}">
           <!-- About -->
           <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
             <a class="nav-link" href="{{ '/' | relative_url }}">
-              {{- about_title }}
+              {{- home_page.title }}
               {% if page.permalink == '/' %}
                 <span class="sr-only">(current)</span>
               {% endif %}
             </a>
           </li>
 
-          {% if is_home and page.highlights %}
-            <li class="nav-item"><a class="nav-link" href="#recent-activity">Recent Activity</a></li>
+          {% if show_home_sections and home_page.highlights %}
+            <li class="nav-item"><a class="nav-link" href="{{ home_section_url }}#recent-activity">Recent Activity</a></li>
           {% endif %}
 
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}
             {% if p.nav and p.autogen == null %}
-              {% if is_home and p.permalink == '/publications/' and page.selected_papers %}
-                <li class="nav-item"><a class="nav-link" href="#selected-publications">Publications</a></li>
+              {% if show_home_sections and p.permalink == '/publications/' and home_page.selected_papers %}
+                <li class="nav-item"><a class="nav-link" href="{{ home_section_url }}#selected-publications">Publications</a></li>
               {% elsif p.dropdown %}
                 {% assign has_active_child = false %}
                 {% for child in p.children %}
@@ -138,7 +139,7 @@
           {% endif %}
           {% if site.enable_darkmode %}
             <!-- Toogle theme mode -->
-            <li class="toggle-container {% if is_home %}ml-md-auto{% endif %}">
+            <li class="toggle-container {% if show_home_sections %}ml-md-auto{% endif %}">
               <button id="light-toggle" title="Change theme">
                 <i class="ti ti-sun-moon" id="light-toggle-system"></i>
                 <i class="ti ti-moon-filled" id="light-toggle-dark"></i>

@@ -38,8 +38,9 @@ body.sticky-bottom-footer {
   }
 }
 
-// Academic homepage
-.academic-home {
+// Shared layout for the homepage and gallery
+.academic-home,
+.photographing-page {
   .container {
     max-width: 1180px;
   }
@@ -47,7 +48,10 @@ body.sticky-bottom-footer {
   .navbar {
     opacity: 1;
   }
+}
 
+// Academic homepage
+.academic-home {
   .home-profile {
     text-align: center;
     margin-bottom: 2rem;
@@ -149,3 +153,46 @@ body.sticky-bottom-footer {
 *****************************************************************************/
 
 // TODO: redefine projects layout.
+
+// Photographing
+.photo-album {
+  margin-bottom: 2.5rem;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @media (min-width: 576px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+
+    &.photo-grid-four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .photo-thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 0.25rem;
+  }
+}
+
+.photo-scene {
+  display: block;
+  width: min(100%, 420px);
+  margin-bottom: 0.25rem;
+
+  figure {
+    margin-bottom: 0.5rem;
+  }
+}
